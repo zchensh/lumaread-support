@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LumaRead · Support · 使用帮助</title>
+<style>
+:root{--ink:#111b19;--quiet:#50615d;--teal:#006e68;--pale:#e4f5f1;--line:#dae5e1;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.64 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:white;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+.top,main{margin:auto;width:min(100% - 48px,744px)}
+.top,nav,.name,footer{display:flex;align-items:center;justify-content:space-between}
+.top{min-height:84px;gap:14px;flex-wrap:wrap;padding-block:12px}
+.name{font-size:23px;font-weight:700;letter-spacing:-.95px;gap:11px}
+.symbol{display:flex;align-items:center;justify-content:center;gap:2px;height:30px;width:32px;border:2px solid currentColor;border-radius:8px;position:relative}
+.symbol:before,.symbol:after{content:"";position:absolute;background:white}
+.symbol:before{width:14px;height:34px}
+.symbol:after{width:36px;height:10px}
+.symbol i{display:block;width:3px;height:6px;border-radius:5px;background:var(--teal);z-index:1}
+.symbol i:nth-child(2){height:13px}.symbol i:nth-child(3){height:20px}.symbol i:nth-child(4){height:11px}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+nav{gap:3px;font-size:14px;font-weight:600}
+nav a{padding:11px 14px;text-decoration:none;color:var(--quiet);border-radius:40px}
+body:not(:has(#zh:target)) nav a:first-child,body:has(#zh:target) nav a:last-child{color:var(--teal);background:var(--pale)}
+main{padding-block:clamp(32px,6vw,72px) 36px}
+article{scroll-margin-top:110px}
+#zh{display:none}
+#zh:target{display:block}
+#zh:target+#en{display:none}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,6vw,54px);letter-spacing:-.045em;font-weight:680;line-height:1.1;text-wrap:balance}
+h2{font-size:23px;line-height:1.3;letter-spacing:-.02em;margin:38px 0 10px;font-weight:650}
+p+p,li+li{margin-top:10px}
+p,li,dd{color:#334540}
+.lead{margin-top:17px;font-size:clamp(18px,2.6vw,21px);line-height:1.55;color:var(--quiet)}
+.shortcut{background:#f0f8f6;border-radius:16px;padding:19px 22px;margin-top:23px}
+.shortcut strong{color:#005b56}
+strong{font-weight:630;color:var(--ink)}
+ol,ul{margin:12px 0 0;padding-left:24px}
+li{padding-left:5px}
+li::marker{font-weight:650;color:var(--teal)}
+dl{margin:16px 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:167px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:620;color:var(--teal)}
+dd{margin:0}
+details{border-bottom:1px solid var(--line);padding:3px 0}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:18px;line-height:1.35;min-height:56px;list-style:none;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;font-weight:400;color:var(--teal)}
+details[open] summary:after{content:"−"}
+details p{margin-bottom:14px}
+.contact{display:inline-block;padding-block:10px;font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:22px;margin-top:28px;gap:8px 20px;flex-wrap:wrap;color:var(--quiet);font-size:15px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+:lang(zh-Hans) h1,:lang(zh-Hans) h2{letter-spacing:0}
+:lang(zh-Hans) p,:lang(zh-Hans) dd{line-height:1.8}
+@media(max-width:585px){
+ .top,main{width:calc(100% - 36px)}
+ .name{font-size:20px;gap:8px}
+ .symbol{transform:scale(.83)}
+ .top{min-height:68px;gap:5px}
+ nav a{padding-inline:10px}
+ nav{font-size:13px}
+ body{font-size:16px}
+ h2{font-size:21px;margin-top:30px}
+ dl div{grid-template-columns:1fr;gap:4px}
+ .shortcut{padding:16px}
+}
+@media(max-width:345px){
+ .top{padding-block:8px}
+ nav a{padding-inline:7px}
+ .name{font-size:18px;gap:4px}
+}
+@media print{nav{display:none}main{padding-top:20px}details>p{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="name"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>LumaRead</div>
+  <nav aria-label="Language · 语言"><a href="#en" hreflang="en">English</a><a href="#zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav>
+ </div>
+</header>
+<main>
+ <article id="zh" lang="zh-Hans" tabindex="-1" aria-labelledby="zh-title">
+  <h1 id="zh-title">用 LumaRead 点读</h1>
+  <p class="lead">把 iPhone 对准印刷文字，保持画面稳定。识别后，点任意一行就能听到朗读。</p>
+  <p class="shortcut"><strong>只想听一句？</strong>默认使用「点读」。轻点原文听原文，轻点译文标签听翻译。</p>
+  <h2>首次打开</h2>
+  <p>首次打开时，iOS 会询问相机权限。允许后直接进入取景。拒绝后仍可打开「照片与已存场景」或者「体验示例」。可在系统设置里修改授权。若设备限制了相机，请联系设备管理者。</p>
+  <h2>选择阅读方式</h2>
+  <p>打开即可实时翻译。轻点「点译」选择一行。如果手抖或文字很密，按底部快门拍下整页。在左上角切换点读和自动朗读。</p>
+  <dl>
+   <div><dt>实时 · 自动</dt><dd>适合看路标。画面稳定后从上往下读，同一行从左往右读。</dd></div>
+   <div><dt>实时 · 点读</dt><dd>适合看菜单或商品标签。识别后保持安静，只朗读你点的那一行。</dd></div>
+   <div><dt>拍照 · 自动</dt><dd>拍下书页，识别后从开头朗读。中途点其他行，会从那里接着往下读。</dd></div>
+   <div><dt>拍照 · 点读</dt><dd>拍下页面后，点哪行读哪行。点返回箭头回到相机。</dd></div>
+  </dl>
+  <h2>保存带译文的照片</h2>
+  <p>开启翻译，按下快门并等待翻译完成。首次保存时允许添加照片，就能在系统相册中看到原图和译文合成的图片。在「更多操作 → 阅读设置 → 相机」中可关闭「自动保存翻译照片」。如果拒绝了权限，可以在 iPhone「设置 → App → LumaRead → 照片」中更改。</p>
+  <p>想以后点读或查找文字，请另选「保存场景」。关闭自动保存不会删除已有照片。</p>
+  <h2>只读一个价签或一行小字</h2>
+  <p>拍照后，在三点菜单选择「局部识别」。拖动或双指缩放，调节选框高度，也可展开「位置」用滑块移动。瓶身模式适合弯曲标签，反光模式会增强局部对比度。完全看不清的文字请换角度重拍。</p>
+  <p>点「识别」后，对照照片检查数字、货币和单位。轻点一行即可修正，再选「使用文字」。保存局部图会另建场景。想看原图，请在菜单里选「返回完整照片」。系统释放内存后可能需要重新打开原件。</p>
+  <h2>隐藏或恢复控件</h2>
+  <p>轻点画面空白处可收起控件，再点一次恢复。控件隐藏时，点正在朗读的行暂停，再点同一行继续。点其他行可以跳读。如果译文挡住了另一行，长按画面隐藏控件即可点读下方的原文。开启旁白时，译文会避开原文。</p>
+  <h2>调整翻译和语音</h2>
+  <p>新安装默认自动翻译。对准文字并稍停，画面稳定后就会更新译文。点地球开关翻译，点旁边的语言名切换目标语言，长按地球可调整朗读和标签。缺少语言包时，点「下载」后按系统提示操作。在阅读设置里选择目标语言、朗读原文或译文，还可以调整语速和译文标签的背景透明度。</p>
+  <p>自适应模式会在文字密集时减少标签。选择「当前行」只看正在阅读的译文，或选择「附近行」在空间允许时查看更多。</p>
+  <h2>保存与分享</h2>
+  <p>打开三点菜单，选择保存场景。之后可从已保存场景重新打开相应页面。你可以选择是否一并保存阅读位置。</p>
+  <p>分享前先核对文字内容和接收方。分享的是纯文本。删除场景只会移除应用里的副本，不影响「照片」中的原图，也不会撤回已分享的内容。</p>
+  <h2>清单与阅读工具</h2>
+  <p>在更多操作里选择目标语言，或使用阅读设置配置原文、译文朗读、语速和标签。阅读工具提供重点识别、商品对比和双语练习。若只想听全文，请在重点识别里选择朗读全部文字。商品缺少读数时请回看包装，不要按零或不含该成分来理解。</p>
+  <p>此版本的所有阅读工具均可免费使用。可在「管理本地数据」中导出或删除清单、短句和已保存的对比记录。</p>
+  <h2>常见问题</h2>
+  <details><summary>相机画面是黑的，或者无法打开</summary><p>在 iPhone 设置中查看 LumaRead 的相机权限。退出占用相机的应用，再重新打开 LumaRead。也可以从已保存场景中选择导入照片。</p></details>
+  <details><summary>识别漏字或朗读顺序有误</summary><p>避开反光，稍微靠近，并让手机与纸面平行。小字可先拍照，多栏排版可一次只对准一栏。姓名和数字请与原文核对。</p></details>
+  <details><summary>能看到文字，却没有声音</summary><p>请先点一行文字，再检查媒体音量及音频输出设备。可以尝试另一种已安装的声音。如果选择了朗读译文，请等待译文出现，或切回朗读原文。</p></details>
+  <details><summary>离线时无法翻译或使用某种声音</summary><p>文字识别和内置英译中模型在 iPhone 上运行。Apple 翻译和语音功能取决于设备支持的语言与已安装资源。联网下载缺少的资源后再试。仅保存在 iCloud 照片中的图片也可能需要联网下载。</p></details>
+  <details><summary>场景保存失败</summary><p>等识别完成后再保存。如果取景画面移动，可以先拍照再保存。请同时检查 iPhone 的可用储存空间。</p></details>
+  <h2>联系支持</h2>
+  <p>通过 GitHub 向 Serrhub LLC 提交 LumaRead 使用或隐私问题。提交需要 GitHub 账号，内容公开。只需描述遇到的问题，请勿提交个人资料、照片、文档或联系方式。你可在 GitHub 上编辑自己的内容或请求删除。</p>
+  <a class="contact" href="https://github.com/zchensh/lumaread-support/issues">使用帮助与反馈 ↗</a>
+  <footer><span>LumaRead</span><a href="privacy.html#zh">隐私说明</a></footer>
+ </article>
+ <article id="en" lang="en" tabindex="-1" aria-labelledby="en-title">
+  <h1 id="en-title">Reading with LumaRead</h1>
+  <p class="lead">Point your iPhone at printed text. Hold it steady until the words appear, then tap a line to hear it.</p>
+  <p class="shortcut"><strong>Want to hear just one line?</strong> Tap the original to hear it, or tap its label to hear the translation. Tap mode is on by default.</p>
+  <h2>First use</h2>
+  <p>On first launch, allow camera access to start the live view. If you decline, choose Photos and saved scenes or Try a sample. Change permission in iPhone Settings. Contact the device administrator if camera usage is restricted.</p>
+  <h2>Choose how to read</h2>
+  <p>Start in the live view. Use Pick line to focus on one line, or tap the shutter to capture a whole page. Switch between Tap and Auto read at the top left.</p>
+  <dl>
+   <div><dt>Live · Auto</dt><dd>Hold a sign steady in the frame. Reading starts when the view stabilizes, from top to bottom and left to right within a row.</dd></div>
+   <div><dt>Live · Tap</dt><dd>Aim at a menu or shelf label. Text stays available to tap without starting speech on its own.</dd></div>
+   <div><dt>Photo · Auto</dt><dd>Tap the camera to capture a page. After recognition, speech starts at the top. Tap a line to jump there and continue.</dd></div>
+   <div><dt>Photo · Tap</dt><dd>Capture the page, then tap only the lines you want to hear. The back arrow returns to the camera.</dd></div>
+  </dl>
+  <h2>Save a translated photo</h2>
+  <p>Turn on translation, tap the shutter and wait for the translation. The first time you save, allow LumaRead to add photos. Look in Photos for a copy with the translations. To turn off Auto-save translated photos, open More actions → Reading settings → Camera. If you declined access, you can change it in iPhone Settings → Apps → LumaRead → Photos.</p>
+  <p>Choose Save scene separately to read or search the text again in LumaRead. Turning off auto-save keeps existing photos.</p>
+  <h2>Read one label or price</h2>
+  <p>After a photo, choose Read a section in the three-dot menu. Drag or pinch to frame a label, adjust the frame height, or use the Position sliders. Try Bottle on curved labels or Glare for faint print. Retake the picture at an angle if a reflection hides part of a word.</p>
+  <p>Tap Scan and compare amounts, currencies and units against the photo. Tap a line to correct it and choose Use text. Saving the crop creates a separate scene. Return to full photo restores the original while it remains in memory.</p>
+  <h2>Focus on the page</h2>
+  <p>Tap a blank area to hide or restore the controls. With controls hidden, tap the line being read to pause. Tap it again to resume, or tap another line to jump. If a translation covers another line, hold the image to hide the controls and reach the original. VoiceOver keeps the original lines clear.</p>
+  <h2>Translation and speech</h2>
+  <p>Automatic translation is on for new installations. Hold the camera steady to translate the text in view. Tap the globe to toggle translation, tap the language beside it to change the target, or hold the globe for options. If a language pack is missing, tap Download and follow the iOS prompt. In Reading settings, choose the target language, switch between the original and translated voice, or adjust speed and label opacity.</p>
+  <p>Adaptive labels keep dense pages clear. Choose Current line to see a single label or Nearby lines for more context when space allows.</p>
+  <h2>Save and share</h2>
+  <p>Choose Save scene from the three-dot menu. Open Saved scenes to return to a page. You can choose whether to keep a reading position with the saved scene.</p>
+  <p>Sharing sends the plain text you choose to your selected destination. Check it first. Deleting a saved scene removes the app copy and leaves Photos and previously shared copies untouched.</p>
+  <h2>Reading tools</h2>
+  <p>Choose Translate into in More actions or customize languages, voice, speed and labels in Reading settings. In Reading tools, choose Smart Focus, Compare products or Bilingual practice. Select Read all text to stop filtering. Always check labels. A missing reading is not a zero or a guarantee that an ingredient is absent.</p>
+  <p>All reading tools are free in this version. Use Manage local data to export or delete your lists, saved phrases and comparisons.</p>
+  <h2>Troubleshooting</h2>
+  <details><summary>The camera is blank or unavailable</summary><p>Check Camera access for LumaRead in iPhone Settings. Close any app using the camera and reopen LumaRead. You can also choose an image from Photos in Saved scenes.</p></details>
+  <details><summary>Text is missing or out of order</summary><p>Reduce glare, move closer and keep the page parallel to the phone. For small print, capture a photo. Frame one column at a time on busy pages and check names and numbers against the original.</p></details>
+  <details><summary>I see text but hear nothing</summary><p>Tap a line, check media volume and check where audio is playing. Try another installed voice. If you chose translated speech, check that a translation is ready or switch back to the original.</p></details>
+  <details><summary>Translation or a voice is unavailable offline</summary><p>Text recognition and the included English-to-Chinese model work offline. Apple translation and speech depend on available languages and installed resources. Connect to download missing resources and retry. An image stored only in iCloud Photos may also need a connection.</p></details>
+  <details><summary>I cannot save a scene</summary><p>Wait for text recognition to finish and try again. If the camera moved, capture a photo first. Check available iPhone storage before saving again.</p></details>
+  <h2>Contact support</h2>
+  <p>Contact Serrhub LLC through GitHub for support or privacy questions about LumaRead. Posting requires a GitHub account and is public. Describe the problem without including personal information, photos, documents or contact details. You can edit your post on GitHub or request its deletion.</p>
+  <a class="contact" href="https://github.com/zchensh/lumaread-support/issues">Get support on GitHub ↗</a>
+  <footer><span>LumaRead</span><a href="privacy.html#en">Privacy</a></footer>
+ </article>
+</main>
+</body>
+</html>
