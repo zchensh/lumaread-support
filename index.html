@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Tap to Hear · Camera translation and reading aloud · 点点听</title>
-<meta name="description" content="Translate labels, signs, menus and pages with your iPhone. Tap the original or translation to hear it. 点点听支持实时翻译、双语点读和离线英译中。">
+<title>CapRead · Camera translation and reading aloud · 相机翻译与点读</title>
+<meta name="description" content="Translate labels, signs, menus and pages with your iPhone. Tap the original or translation to hear it. CapRead 支持实时翻译、双语点读和离线英译中。">
 <link rel="icon" type="image/png" href="images/lumaread.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/lumaread.png">
 <style>
-:root{color-scheme:light;--ink:#281d2c;--accent:#99386d;--muted:#675469;--line:#ebdeeb}
+:root{color-scheme:light;--ink:#211F1E;--accent:#AF321F;--muted:#5D5652;--line:#E8E4E0}
 *{box-sizing:border-box}
+body::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#DE3C41,#F96940,#FFA66A)}
 html,body,p,h1,h2,h3,figure{margin:0}
 body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:.23em;text-decoration-thickness:1px}
@@ -20,42 +22,37 @@ img{display:block;max-width:100%;height:auto}
 #en,#zh{position:absolute;inset:0 auto auto 0}
 .zh,#zh:target~* .en{display:none}
 #zh:target~* .zh{display:block}
-.mast{background:radial-gradient(ellipse 46% 81% at 77% 78%,#e6d9f7,transparent 91%),radial-gradient(ellipse 54% 68% at 49% 94%,#ffdbe9,transparent 97%),linear-gradient(#fff 12%,#fffbfc 44%,#fff5f9)}
+.mast{background:radial-gradient(ellipse 46% 81% at 77% 78%,#FFDFC8,transparent 91%),radial-gradient(ellipse 54% 68% at 49% 94%,#FFEAE1,transparent 97%),linear-gradient(#fff 12%,#FFFCFA 44%,#FFF9F5)}
 nav,.logo,.links,.switch,.foot{display:flex;align-items:center}
 nav,.foot{justify-content:space-between;gap:16px}
 nav{min-height:86px;padding-block:17px;border-bottom:1px solid var(--line)}
 .logo{font-size:24px;letter-spacing:-.045em;font-weight:730;gap:11px;white-space:nowrap}
 .logo :lang(zh-Hans){letter-spacing:0}
-.symbol{display:flex;align-items:center;justify-content:center;gap:2px;height:32px;width:34px;border:2.5px solid var(--accent);border-radius:10px;position:relative;flex:none}
-.symbol:before,.symbol:after{content:"";position:absolute;background:white}
-.symbol:before{width:15px;height:36px}
-.symbol:after{width:38px;height:12px}
-.symbol i{display:block;width:3px;height:7px;border-radius:5px;background:var(--accent);z-index:1}
-.symbol i:nth-child(2){height:14px;background:#c34783}.symbol i:nth-child(3){height:21px;background:#ed658e}.symbol i:nth-child(4){height:13px;background:#c34783}
+.symbol{display:block;width:40px;height:40px;border-radius:23%;flex:none}
 .links{gap:26px;font-size:15px;font-weight:550}
 .links>a{text-decoration:none;padding-block:12px}
 .links>a:hover{text-decoration:underline}
-.switch{background:#faf7fb;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:14px}
+.switch{background:#F7F5F3;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:14px}
 .switch a{border-radius:999px;text-decoration:none;line-height:38px;padding:0 15px;white-space:nowrap}
-#zh:not(:target)~* .switch a[href="#en"],#zh:target~* .switch a[href="#zh"]{background:white;color:var(--accent);font-weight:650;box-shadow:0 1px 6px #4f214519}
-.switch a:hover{background:#fbeaf2}
+#zh:not(:target)~* .switch a[href="#en"],#zh:target~* .switch a[href="#zh"]{background:white;color:var(--accent);font-weight:650;box-shadow:0 1px 6px #42251819}
+.switch a:hover{background:#FFEEE5}
 .hero{display:grid;grid-template-columns:56% 44%;align-items:center;padding-block:clamp(38px,4.6vw,60px) clamp(46px,5.4vw,74px)}
 .eyebrow{font-weight:660;color:var(--accent);font-size:16px}
 h1,h2{font-family:"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-weight:700;text-wrap:balance}
 h1{font-size:clamp(42px,5.85vw,74px);line-height:1.07;letter-spacing:-.052em;margin:21px 0 24px}
 h1 span{color:var(--accent);display:block}
 :lang(zh-Hans) h1{line-height:1.21;letter-spacing:-.025em}
-.lead{text-wrap:pretty;max-width:24em;width:94%;font-size:clamp(18px,1.65vw,22px);line-height:1.58;color:#524155}
+.lead{text-wrap:pretty;max-width:24em;width:94%;font-size:clamp(18px,1.65vw,22px);line-height:1.58;color:#514843}
 .guide{display:inline-flex;gap:22px;align-items:center;background:var(--accent);color:white;font-weight:650;text-decoration:none;border-radius:999px;padding:15px 23px;margin-top:32px}
-.guide:hover{background:#762354}
+.guide:hover{background:#872411}
 .guide span{font:25px/1 Arial,sans-serif}
 .device{display:grid;place-items:center}
-.device img{width:min(72%,300px);border-radius:24px;box-shadow:0 0 0 1px #68214f0c,0 23px 56px -14px #56255c40}
+.device img{width:min(72%,300px);border-radius:24px;box-shadow:0 0 0 1px #4225180C,0 23px 56px -14px #54251435}
 .gallery{padding-block:clamp(56px,7vw,90px)}
 h2{font-size:clamp(36px,4.1vw,54px);line-height:1.15;letter-spacing:-.046em}
 :lang(zh-Hans) h2{letter-spacing:-.02em;line-height:1.3}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.75vw,26px);margin-top:36px}
-.cards img{width:100%;border-radius:20px;outline:1px solid #4d114010;outline-offset:-1px}
+.cards img{width:100%;border-radius:20px;outline:1px solid #42251814;outline-offset:-1px}
 figcaption{padding:20px 2px 0;color:var(--muted);font-size:16px}
 .note{border-block:1px solid var(--line);padding-block:42px;display:grid;grid-template-columns:35% 1fr;gap:6%}
 h3{font-size:clamp(25px,2.45vw,33px);line-height:1.2;letter-spacing:-.035em}
@@ -69,12 +66,12 @@ h3{font-size:clamp(25px,2.45vw,33px);line-height:1.2;letter-spacing:-.035em}
  .device img{width:77%}.hero{grid-template-columns:55% 45%}
 }
 @media(max-width:720px){
- nav{min-height:74px;padding-block:14px}.logo{font-size:21px;gap:8px}.symbol{transform:scale(.88)}.links>a,#zh:target~* .links>a.zh{display:none}
+ nav{min-height:74px;padding-block:14px}.logo{font-size:21px;gap:8px}.symbol{width:34px;height:34px}.links>a,#zh:target~* .links>a.zh{display:none}
  .switch a{padding:0 11px;font-size:13px}.switch{padding:2px}
  .hero{grid-template-columns:1fr;text-align:center;gap:37px;padding-block:42px 50px}
  h1{margin:15px auto 18px;font-size:clamp(32px,10.3vw,62px)}.eyebrow{font-size:15px}
  .lead{margin:auto;width:100%;font-size:17px;max-width:24em;text-wrap:balance}.guide{margin-top:22px;padding:13px 20px}
- .mast{background:radial-gradient(ellipse 75% 59% at 94% 80%,#e9ddfa,transparent),radial-gradient(ellipse 88% 62% at 10% 82%,#ffdcea,transparent),linear-gradient(white 15%,#fff5f9)}
+ .mast{background:radial-gradient(ellipse 75% 59% at 94% 80%,#FFE1CD,transparent),radial-gradient(ellipse 88% 62% at 10% 82%,#FFECE3,transparent),linear-gradient(white 15%,#FFF9F5)}
  .device img{width:min(77%,281px);border-radius:20px}
  .note{grid-template-columns:1fr;gap:16px;padding-block:32px}.foot{gap:12px;font-size:14px}
  .cards{gap:28px 14px;margin-top:25px}.cards img{border-radius:14px}
@@ -85,16 +82,16 @@ h3{font-size:clamp(25px,2.45vw,33px);line-height:1.2;letter-spacing:-.035em}
  .switch a{padding:0 8px}.logo{font-size:19px;gap:5px}nav{gap:8px}
  .cards{grid-template-columns:1fr}.cards figure{max-width:265px}
 }
-@media(max-width:340px){.symbol{display:none}.logo{font-size:18px}.switch a{padding:0 7px}}
+@media(max-width:340px){.symbol{width:30px;height:30px}.logo{font-size:18px}.switch a{padding:0 7px}}
 </style>
 </head>
 <body>
 <span id="en"></span><span id="zh"></span>
 <header class="mast">
-<nav class="frame" aria-label="Tap to Hear · 点点听">
+<nav class="frame" aria-label="CapRead">
 <div class="logo">
-<span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-<span class="en">Tap to Hear</span><span class="zh" lang="zh-Hans">点点听</span>
+<img class="symbol" width="40" height="40" src="images/lumaread.png" alt="">
+<span class="en">CapRead</span><span class="zh" lang="zh-Hans">CapRead</span>
 </div>
 <div class="links">
 <a class="en" href="privacy.html#en">Privacy</a><a class="zh" lang="zh-Hans" href="privacy.html#zh">隐私政策</a>
@@ -152,11 +149,11 @@ h3{font-size:clamp(25px,2.45vw,33px);line-height:1.2;letter-spacing:-.035em}
 <section class="note">
 <h3 class="en">On your iPhone.</h3><h3 class="zh" lang="zh-Hans">就在你的 iPhone 上</h3>
 <div class="en">
-<p>Tap to Hear runs on iOS 18 or later. Text recognition and English-to-Chinese translation work offline. Other language pairs and voices depend on iOS support and may require a download. All features in this version are free, with no ads or sign-in.</p>
-<a href="privacy.html#en">How Tap to Hear handles your data</a>
+<p>CapRead runs on iOS 18 or later. Text recognition and English-to-Chinese translation work offline. In version 1.2.1, one optional download of about 462 MB enables offline translation for other supported languages. Voices are managed by iOS. All features in this version are free, with no ads or sign-in.</p>
+<a href="privacy.html#en">How CapRead handles your data</a>
 </div>
 <div class="zh" lang="zh-Hans">
-<p>点点听适用于 iOS 18 或更高版本。文字识别和英译中支持离线使用。其他语言和朗读声音取决于系统支持情况，首次使用可能需要下载。首版所有功能免费，无需注册，也没有广告。</p>
+<p>CapRead 适用于 iOS 18 或更高版本。文字识别和英译中支持离线使用。在 1.2.1 版中，其他支持的语言共用一个约 462 MB 的可选翻译包，下载一次即可离线翻译。朗读声音由 iOS 管理。此版本所有功能免费，无需注册，也没有广告。</p>
 <a href="privacy.html#zh">了解隐私政策</a>
 </div>
 </section>

@@ -4,34 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Tap to Hear · Privacy · 点点听隐私说明</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CapRead · Privacy · 隐私说明</title>
+<link rel="icon" type="image/png" href="images/lumaread.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/lumaread.png">
 <style>
-:root{--ink:#281d2c;--quiet:#675469;--accent:#99386d;--pale:#fbeaf2;--line:#ebdeeb;color-scheme:light}
+:root{--ink:#211F1E;--quiet:#5D5652;--accent:#AF321F;--pale:#FFEEE5;--line:#E8E4E0;color-scheme:light}
 *{box-sizing:border-box}
+body::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#DE3C41,#F96940,#FFA66A)}
 body{margin:0;font:17px/1.64 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:white;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
 header{border-bottom:1px solid var(--line)}
 .top,main{margin:auto;width:min(100% - 48px,744px)}
 .top,nav,.name,footer{display:flex;align-items:center;justify-content:space-between}
 .top{min-height:84px;gap:14px;flex-wrap:wrap;padding-block:12px}
 .name{font-size:23px;font-weight:700;letter-spacing:-.85px;gap:11px}
-.name>*:not(.symbol){color:inherit;text-decoration:none}
+.name a{color:inherit;text-decoration:none}
 .name [lang=zh-Hans],body:has(#zh:target) .name [lang=en]{display:none}
 body:has(#zh:target) .name [lang=zh-Hans]{display:inline;letter-spacing:0}
 .name a:hover{text-decoration:underline}
-.symbol{display:flex;align-items:center;justify-content:center;gap:2px;height:32px;width:34px;border:2.5px solid var(--accent);border-radius:10px;position:relative;flex:none}
-.symbol:before,.symbol:after{content:"";position:absolute;background:white}
-.symbol:before{width:15px;height:36px}
-.symbol:after{width:38px;height:12px}
-.symbol i{display:block;width:3px;height:7px;border-radius:5px;background:var(--accent);z-index:1}
-.symbol i:nth-child(2){height:14px;background:#c34783}.symbol i:nth-child(3){height:21px;background:#ed658e}.symbol i:nth-child(4){height:13px;background:#c34783}
+.symbol{display:block;width:40px;height:40px;border-radius:23%;flex:none}
 a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 nav{gap:3px;font-size:14px;font-weight:600}
 nav a{padding:11px 14px;text-decoration:none;color:var(--quiet);border-radius:40px}
 body:not(:has(#zh:target)) nav a:first-child,body:has(#zh:target) nav a:last-child{color:var(--accent);background:var(--pale)}
 main{padding-block:clamp(32px,6vw,72px) 36px}
-article{scroll-margin-top:110px}
+article{scroll-margin-top:220px}
 #zh{display:none}
 #zh:target{display:block}
 #zh:target+#en{display:none}
@@ -39,10 +37,10 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.045em;font-weight:680;line-height:1.1;text-wrap:balance}
 h2{font-size:23px;line-height:1.3;letter-spacing:-.02em;margin:38px 0 10px;font-weight:650}
 p+p,li+li{margin-top:10px}
-p,li,dd{color:#433549}
+p,li,dd{color:#403B38}
 .lead{margin:18px 0 20px;font-size:clamp(18px,2.6vw,21px);line-height:1.55;color:var(--quiet)}
-.shortcut{background:linear-gradient(110deg,#ffedf3,#f4edfa);border-radius:16px;padding:19px 22px;margin-top:23px}
-.shortcut strong{color:#8f2960}
+.shortcut{background:linear-gradient(110deg,#FFF0E9,#FFF7EF);border-radius:16px;padding:19px 22px;margin-top:23px}
+.shortcut strong{color:var(--accent)}
 strong{font-weight:630;color:var(--ink)}
 ol,ul{margin:12px 0 0;padding-left:24px}
 li{padding-left:5px}
@@ -65,7 +63,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:585px){
  .top,main{width:calc(100% - 36px)}
  .name{font-size:20px;gap:8px}
- .symbol{transform:scale(.83)}
+ .symbol{width:34px;height:34px}
  .top{min-height:68px;gap:5px}
  nav a{padding-inline:10px}
  nav{font-size:13px}
@@ -85,30 +83,31 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <body>
 <header>
  <div class="top">
-  <div class="name"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><a lang="en" href="index.html#en">Tap to Hear</a><a lang="zh-Hans" href="index.html#zh">点点听</a></div>
+  <div class="name"><img class="symbol" width="40" height="40" src="images/lumaread.png" alt=""><a lang="en" href="index.html#en">CapRead</a><a lang="zh-Hans" href="index.html#zh">CapRead</a></div>
   <nav aria-label="Language · 语言"><a href="#en" hreflang="en">English</a><a href="#zh" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav>
  </div>
 </header>
 <main>
  <article id="zh" lang="zh-Hans" tabindex="-1" aria-labelledby="zh-title">
-  <h1 id="zh-title">点点听隐私说明</h1>
-  <p class="lead">点点听在 iPhone 上识别、翻译和朗读文字。应用不会把相机画面、照片或识别出的文字上传给发布方。</p>
-  <p>更新于 2026 年 12 月 21 日。使用点点听无需注册账号。我们不投放广告，不使用第三方分析工具，不出售数据，也不进行跨应用跟踪。</p>
-  <p>首次打开时，iOS 会询问相机权限。允许后，打开应用即进入取景。可拒绝并使用系统照片选择器或示例。可在 iPhone「设置 → App → 点点听」中随时更改相机权限。不会请求整个照片图库、定位、联系人或语音识别权限。</p>
+  <h1 id="zh-title">CapRead 隐私说明</h1>
+  <p class="lead">CapRead 在 iPhone 上识别、翻译和朗读文字。应用不会把相机画面、照片或识别出的文字上传给发布方。</p>
+  <p>更新于 2026 年 12 月 22 日。使用 CapRead 无需注册账号。我们不投放广告，不使用第三方分析工具，不出售数据，也不进行跨应用跟踪。</p>
+  <p>首次打开时，iOS 会询问相机权限。允许后，打开应用即进入取景。可拒绝并使用系统照片选择器或示例。可在 iPhone「设置 → App → CapRead」中随时更改相机权限。不会请求整个照片图库、定位、联系人或语音识别权限。</p>
   <h2>相机与照片</h2>
   <p>相机权限用于识别画面中的文字和拍摄页面。朗读只需要播放声音，不申请麦克风权限，也不会录下你的声音。</p>
   <p>「自动保存翻译照片」默认开启。开启翻译并轻点屏幕快门后，应用会在译文就绪时请求仅添加照片的权限，将原图与译文合成一张图片存入「照片」。这项权限不允许应用读取你的图库。你可以拒绝授权，或在「阅读设置 → 相机」中关闭自动保存。实时取景、点读和导入的照片不会触发自动保存。</p>
-  <p>相册中的照片可能根据你的设置通过 iCloud 照片同步。删除点点听或清空场景不会删除这些照片。请在「照片」中管理或删除它们。</p>
+  <p>相册中的照片可能根据你的设置通过 iCloud 照片同步。删除 CapRead 或清空场景不会删除这些照片。请在「照片」中管理或删除它们。</p>
   <p>通过系统照片选择器导入图片时，应用会获得你选中的图片。如果原图仅在 iCloud 照片中，Apple 可能需要先联网下载。照片图库仍按你的 Apple 设置管理。</p>
-  <h2>Apple 系统服务与离线使用</h2>
-  <p>点点听使用 Apple 内置的文字识别、语音合成和翻译服务。文字识别在设备上运行。内置英译中模型在本机处理文本。语音和翻译取决于设备支持的语言和已安装资源。下载语言包或声音时，Apple 可能需要网络连接。</p>
+  <h2>离线翻译和下载</h2>
+  <p>CapRead 在本机使用 Apple Vision 和 PaddleOCR 识别文字，使用 iOS 系统语音朗读。内置英译中模型可直接离线使用。下载系统声音时，iOS 可能需要联网。</p>
+  <p>在 1.2.1 版中，其他支持的语言共用可选的腾讯 Hy-MT2 模型。点「下载」会连接 Hugging Face 和它的文件分发服务，下载约 462 MB。下载服务会收到你的 IP 地址和文件请求。请求不包含照片、识别文字或所选语言。模型保存在本机，排除在设备备份之外，删除 App 时一并移除。1.0.0 版的其他语言使用 iOS 翻译资源。</p>
   <h2>保存在手机上的内容</h2>
   <p>实时取景不会自动生成场景历史。主动保存时，应用会保留本地图片、识别出的文字及其位置和已有译文。你也可以选择一并保存阅读位置。阅读偏好保存在设备上。</p>
   <p>已保存的场景使用 iOS 文件保护，并排除在设备备份之外。如果换机或删除应用后仍需要这些资料，请另外保留原件。</p>
   <p>局部识别和文字修改在设备上完成。使用文字后，若你选择保存局部图，应用会将选区的图像和修改后的文字保存在单独的场景里。</p>
   <h2>清单、双语短句和对比</h2>
   <p>自定义关键词、学习列表、选中的原文和译文、语言以及已保存的对比文字会保留在本机，直至你移除它们或删除 App。可关闭更新阅读进度。工作中的商品对比可能临时使用原图局部，锁定设备后清除工作中的对比。保存对比内容只保留文字。阅读工具数据使用 iOS 文件保护，不加入设备备份。</p>
-  <p>通过「更多操作 → 阅读工具 → 管理本地数据」可导出或清空这些资料。导出的 JSON 是明文，请选择可信位置。清空场景不会删除另存的短句，清空工具数据也不会删除场景或已导出文件。阅读配置可在「阅读设置 → 阅读配置」中单独移除。设备偏好由系统管理。</p>
+  <p>轻点「…」，在「阅读工具」下选择「管理本地数据」，可导出或清空这些资料。导出的 JSON 是明文，请选择可信位置。清空场景不会删除另存的短句，清空工具数据也不会删除场景或已导出文件。阅读配置可在「阅读设置 → 阅读配置」中单独移除。设备偏好由系统管理。</p>
   <h2>删除场景</h2>
   <p>在已保存场景中，可删除单个场景或清空全部。删除只影响应用内保存的副本，不会删除「照片」或 iCloud 照片中的原件，也不会撤回已分享的内容。</p>
   <h2>由你发起分享</h2>
@@ -119,27 +118,28 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   <h2>隐私问题</h2>
   <p>请发邮件联系 Serrhub LLC。无需发送私人照片或文件。</p>
   <a class="contact" href="mailto:zchen@serrhub.com">zchen@serrhub.com</a>
-  <footer><span>点点听</span><a href="support.html#zh">使用帮助</a></footer>
+  <footer><span>CapRead</span><a href="support.html#zh">使用帮助</a></footer>
  </article>
  <article id="en" lang="en" tabindex="-1" aria-labelledby="en-title">
-  <h1 id="en-title">Tap to Hear privacy policy</h1>
-  <p class="lead">Tap to Hear recognizes, translates and reads text on your iPhone. It does not upload your camera frames, photos or recognized text to the publisher.</p>
-  <p>Updated December 21, 2026. You can use the app without an account. We have no ads or third-party analytics. We do not sell data or track you across apps.</p>
-  <p>On first launch, iOS asks for camera access. Once allowed, the camera opens when you launch Tap to Hear. If you decline, the photo picker and sample remain available. Change access in iPhone Settings → Apps → Tap to Hear. We do not request your entire photo library, location, contacts or speech recognition.</p>
+  <h1 id="en-title">CapRead privacy policy</h1>
+  <p class="lead">CapRead recognizes, translates and reads text on your iPhone. It does not upload your camera frames, photos or recognized text to the publisher.</p>
+  <p>Updated December 22, 2026. You can use the app without an account. We have no ads or third-party analytics. We do not sell data or track you across apps.</p>
+  <p>On first launch, iOS asks for camera access. Once allowed, the camera opens when you launch CapRead. If you decline, the photo picker and sample remain available. Change access in iPhone Settings → Apps → CapRead. We do not request your entire photo library, location, contacts or speech recognition.</p>
   <h2>Camera and Photos</h2>
-  <p>Camera access lets Tap to Hear recognize visible text and capture a page. Reading aloud uses audio output. Tap to Hear does not request microphone access or record your voice.</p>
-  <p>Auto-save translated photos is on by default. When you take a photo with translation on and a translation is ready, Tap to Hear asks for permission to add a copy with the translated text to Photos. This permission does not allow access to the rest of your library. You can decline or turn off auto-save in Reading settings → Camera. Live viewing, tapping a line and importing a picture do not trigger auto-save.</p>
+  <p>Camera access lets CapRead recognize visible text and capture a page. Reading aloud uses audio output. CapRead does not request microphone access or record your voice.</p>
+  <p>Auto-save translated photos is on by default. When you take a photo with translation on and a translation is ready, CapRead asks for permission to add a copy with the translated text to Photos. This permission does not allow access to the rest of your library. You can decline or turn off auto-save in Reading settings → Camera. Live viewing, tapping a line and importing a picture do not trigger auto-save.</p>
   <p>Photos may sync with iCloud Photos according to your settings. Copies remain in Photos after you remove the app or delete saved scenes. Manage or delete them in Photos.</p>
-  <p>If you choose an image in the system photo picker, Tap to Hear receives that selection. Apple may download the original from iCloud Photos if it is not already on this device. Your Photos library follows your Apple settings.</p>
-  <h2>Apple services and offline use</h2>
-  <p>Tap to Hear uses Apple’s built-in text recognition, speech and translation services. Recognition and the included English-to-Chinese translation model run on your iPhone. Speech and translation depend on supported languages and installed resources. Apple may need an internet connection to provide a language pack or voice.</p>
+  <p>If you choose an image in the system photo picker, CapRead receives that selection. Apple may download the original from iCloud Photos if it is not already on this device. Your Photos library follows your Apple settings.</p>
+  <h2>Offline translation and downloads</h2>
+  <p>CapRead recognizes text locally with Apple Vision and PaddleOCR. English-to-Chinese translation is built in. Reading aloud uses iOS voices. Apple may need a connection to download a voice.</p>
+  <p>In version 1.2.1, other supported languages share an optional Tencent Hy-MT2 model. Tapping Download requests about 462 MB from Hugging Face and its file delivery services. The services receive your IP address and a file request. Your photos, recognized text and language choices stay out of the request. The model stays on your device, is excluded from device backups and is removed when you delete the app. Version 1.0.0 uses iOS translation resources for additional languages.</p>
   <h2>What stays on your iPhone</h2>
   <p>Live viewing does not create a saved history. When you save a scene, the app keeps a local image, recognized lines, their positions and available translations. A reading position can also be saved if you choose. Reading preferences stay on the device.</p>
   <p>Saved scenes use iOS file protection and are excluded from device backup. Keep the originals separately if you need them after changing devices or deleting the app.</p>
   <p>Selected areas and corrections are processed on the device. If you choose to save a section, the app stores the cropped image and accepted text as a separate scene.</p>
   <h2>Lists, practice and comparisons</h2>
   <p>Custom keywords, saved phrases and their translations, languages and saved comparison text stay on this device until you remove them or delete the app. Position updates are optional. An open comparison may keep temporary image excerpts in memory. Locking the phone clears the working comparison. Only text is saved in comparison history. These reading tools files use iOS file protection and are excluded from device backup.</p>
-  <p>Use More actions → Reading tools → Manage local data to export or erase this content. Exported JSON is plain text. Choose a trusted destination. Deleting a scene does not delete copied phrases. Erasing tool data does not erase saved photos or exported files. Remove individual profiles in Reading settings → Reading profiles. Device preferences are managed by iOS.</p>
+  <p>Tap the three dots and select Manage local data under Reading tools to export or erase this content. Exported JSON is plain text. Choose a trusted destination. Deleting a scene does not delete copied phrases. Erasing tool data does not erase saved photos or exported files. Remove individual profiles in Reading settings → Reading profiles. Device preferences are managed by iOS.</p>
   <h2>Deleting scenes</h2>
   <p>Open Saved scenes to remove a scene or clear the collection. This removes the app’s saved copies. It does not delete originals in Photos or iCloud Photos, or copies you already shared.</p>
   <h2>Sharing is your choice</h2>
@@ -150,7 +150,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   <h2>Privacy questions</h2>
   <p>Email Serrhub LLC. Please leave out private photos and documents.</p>
   <a class="contact" href="mailto:zchen@serrhub.com">zchen@serrhub.com</a>
-  <footer><span>Tap to Hear</span><a href="support.html#en">Support</a></footer>
+  <footer><span>CapRead</span><a href="support.html#en">Support</a></footer>
  </article>
 </main>
 </body>
